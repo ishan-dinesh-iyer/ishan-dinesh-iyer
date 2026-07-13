@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishan Dinesh Iyer | Tech Architect</title>
+<meta name="description" content="Ishan Dinesh Iyer — Tech Architect. Autonomous systems, algorithmic infrastructure, and AI-native engineering.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'obsidian': '#0a0a0a',
+          'obsidian-2': '#0f1114',
+          'panel': '#111417',
+          'arc-blue': '#00d2ff',
+          'arc-blue-dim': '#0894ad',
+          'steel': '#8b98a5',
+          'steel-dim': '#4a5563',
+          'amber-warn': '#ffb020',
+        },
+        fontFamily: {
+          'display': ['Orbitron', 'sans-serif'],
+          'mono': ['"JetBrains Mono"', 'monospace'],
+          'body': ['"Inter"', 'sans-serif'],
+        },
+        boxShadow: {
+          'glow-sm': '0 0 8px rgba(0,210,255,0.35)',
+          'glow-md': '0 0 24px rgba(0,210,255,0.25)',
+          'glow-lg': '0 0 60px rgba(0,210,255,0.15)',
+        }
+      }
+    }
+  }
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+  * { scrollbar-width: thin; scrollbar-color: #0894ad #0a0a0a; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #0f5a68; border-radius: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #0a0a0a;
+    background-image:
+      linear-gradient(rgba(0,210,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,210,255,0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  .hud-border {
+    position: relative;
+    border: 1px solid rgba(0,210,255,0.18);
+  }
+  .hud-border::before, .hud-border::after {
+    content: '';
+    position: absolute;
+    width: 10px; height: 10px;
+    border-color: #00d2ff;
+    opacity: 0.7;
+  }
+  .hud-border::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+  .hud-border::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+  .text-glow { text-shadow: 0 0 12px rgba(0,210,255,0.55); }
+
+  .scanline-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 40;
+    background: linear-gradient(rgba(0,210,255,0) 0%, rgba(0,210,255,0.02) 50%, rgba(0,210,255,0) 100%);
+    background-size: 100% 4px;
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+  }
+
+  @keyframes reactor-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes reactor-spin-rev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  .reactor-ring-1 { animation: reactor-spin 18s linear infinite; transform-origin: center; }
+  .reactor-ring-2 { animation: reactor-spin-rev 26s linear infinite; transform-origin: center; }
+  .reactor-ring-3 { animation: reactor-spin 40s linear infinite; transform-origin: center; }
+
+  @keyframes core-pulse {
+    0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 14px rgba(0,210,255,0.7)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 26px rgba(0,210,255,0.95)); }
+  }
+  .core-pulse { animation: core-pulse 3.2s ease-in-out infinite; }
+
+  @keyframes blink-cursor { 0%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .type-cursor { animation: blink-cursor 1s step-end infinite; }
+
+  .status-dot { box-shadow: 0 0 8px 2px rgba(0,210,255,0.8); }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ''; position: absolute; left: 0; bottom: -4px; width: 0%; height: 1px;
+    background: #00d2ff; transition: width 0.25s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  .project-card {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .project-card:hover {
+    border-color: rgba(0,210,255,0.5);
+    box-shadow: 0 0 40px rgba(0,210,255,0.12);
+    transform: translateY(-4px);
+  }
+
+  .glow-btn {
+    transition: box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  }
+  .glow-btn:hover { box-shadow: 0 0 25px rgba(0,210,255,0.5); }
+
+  .timeline-dot { box-shadow: 0 0 0 4px rgba(0,210,255,0.12), 0 0 10px rgba(0,210,255,0.7); }
+
+  input:focus, textarea:focus, button:focus-visible, a:focus-visible {
+    outline: 2px solid #00d2ff; outline-offset: 2px;
+  }
+
+  .clip-corner {
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+
+  .metal-text {
+    background: linear-gradient(180deg, #ffffff 0%, #b9c2c9 45%, #7c8894 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+</style>
+</head>
+
+<body class="bg-obsidian text-steel font-body antialiased selection:bg-arc-blue/30 selection:text-white">
+
+<div class="scanline-overlay"></div>
+
+<!-- NAV -->
+<header class="fixed top-0 left-0 right-0 z-50 border-b border-arc-blue/15 bg-obsidian/80 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="font-display font-700 tracking-widest text-sm md:text-base text-white">
+      I<span class="text-arc-blue">.</span>D<span class="text-arc-blue">.</span>I
+      <span class="hidden sm:inline text-steel-dim font-mono text-[10px] tracking-[0.3em] ml-2 align-middle">// STARK-CLASS INTERFACE</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 font-mono text-xs tracking-[0.2em] text-steel uppercase">
+      <a href="#projects" class="nav-link hover:text-arc-blue">Projects</a>
+      <a href="#log" class="nav-link hover:text-arc-blue">R&D Log</a>
+      <a href="#contact" class="nav-link hover:text-arc-blue">Uplink</a>
+    </nav>
+    <div class="flex items-center gap-2 font-mono text-[10px] text-arc-blue tracking-widest">
+      <span class="w-2 h-2 rounded-full bg-arc-blue status-dot"></span>
+      ONLINE
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-b from-arc-blue/5 via-transparent to-obsidian pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full grid lg:grid-cols-[1fr_340px] gap-12 items-center py-20">
+
+    <!-- Left: intro -->
+    <div>
+      <div class="flex items-center gap-3 font-mono text-xs tracking-[0.35em] text-arc-blue mb-6">
+        <span class="h-px w-8 bg-arc-blue/60"></span>
+        SYSTEM BOOT COMPLETE
+      </div>
+
+      <h1 class="font-display font-900 uppercase leading-[0.95] text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
+        <span class="metal-text">ISHAN</span><br>
+        <span class="text-glow text-arc-blue">DINESH IYER</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg md:text-xl text-steel font-light leading-relaxed">
+        "Architecting systems before the market realizes it needs them."
+      </p>
+
+      <p class="mt-4 max-w-xl text-sm text-steel-dim leading-relaxed">
+        Tech architect operating at the intersection of autonomous infrastructure and applied AI.
+        Every build is a prototype for what the industry will standardize on next cycle.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#projects" class="glow-btn clip-corner inline-flex items-center gap-2 bg-arc-blue text-obsidian font-mono text-xs tracking-[0.2em] uppercase font-bold px-6 py-3 hover:bg-white">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+          View Deployments
+        </a>
+        <a href="#contact" class="glow-btn clip-corner inline-flex items-center gap-2 border border-arc-blue/40 text-arc-blue font-mono text-xs tracking-[0.2em] uppercase font-bold px-6 py-3 hover:border-arc-blue">
+          <i data-lucide="radio" class="w-4 h-4"></i>
+          Open Uplink
+        </a>
+      </div>
+
+      <!-- status widget -->
+      <div class="mt-12 inline-flex items-center gap-3 hud-border bg-panel/60 px-5 py-3 font-mono text-xs">
+        <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-arc-blue status-dot"></span>
+        <span class="text-steel-dim">SYSTEM STATUS:</span>
+        <span id="status-text" class="text-arc-blue tracking-wide"></span><span class="type-cursor text-arc-blue">_</span>
+      </div>
+    </div>
+
+    <!-- Right: arc reactor + terminal profile -->
+    <div class="flex flex-col items-center gap-8">
+      <!-- Arc reactor SVG -->
+      <div class="relative w-56 h-56 md:w-64 md:h-64">
+        <svg viewBox="0 0 200 200" class="w-full h-full">
+          <circle cx="100" cy="100" r="96" fill="none" stroke="#0894ad" stroke-opacity="0.15" stroke-width="1"/>
+          <g class="reactor-ring-3">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#00d2ff" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="2 6"/>
+          </g>
+          <g class="reactor-ring-1">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#00d2ff" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="1 10"/>
+            <circle cx="100" cy="30" r="2.5" fill="#00d2ff"/>
+            <circle cx="100" cy="170" r="2.5" fill="#00d2ff"/>
+          </g>
+          <g class="reactor-ring-2">
+            <circle cx="100" cy="100" r="55" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
+            <path d="M100 45 L106 60 L94 60 Z" fill="#00d2ff" fill-opacity="0.6"/>
+          </g>
+          <circle cx="100" cy="100" r="38" fill="#061217" stroke="#00d2ff" stroke-width="1.5" stroke-opacity="0.6"/>
+          <g class="core-pulse">
+            <circle cx="100" cy="100" r="26" fill="#00131a" stroke="#00d2ff" stroke-width="2"/>
+            <circle cx="100" cy="100" r="15" fill="#00d2ff" fill-opacity="0.85"/>
+            <circle cx="100" cy="100" r="7" fill="#ffffff"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Terminal profile card -->
+      <div class="hud-border bg-panel/70 backdrop-blur-sm w-full max-w-sm p-5 font-mono text-[11px] leading-relaxed">
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-arc-blue/15">
+          <span class="text-arc-blue tracking-[0.25em]">OPERATIVE FILE</span>
+          <i data-lucide="shield-check" class="w-4 h-4 text-arc-blue"></i>
+        </div>
+        <div class="space-y-2 text-steel">
+          <div><span class="text-steel-dim">OPERATIVE //</span> <span class="text-white">ISHAN DINESH IYER</span></div>
+          <div><span class="text-steel-dim">REGION //</span> <span class="text-white">BENGALURU CORE, IN</span></div>
+          <div><span class="text-steel-dim">STATUS //</span> <span class="text-white">ACTIVE R&D // LAB SECTOR ACAD</span></div>
+          <div><span class="text-steel-dim">SYSTEM CURRENCY //</span> <span class="text-white">INR // GLOBAL STARK COMPLIANT</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="relative py-28 border-t border-arc-blue/10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center gap-3 font-mono text-xs tracking-[0.35em] text-arc-blue mb-3">
+      <span class="h-px w-8 bg-arc-blue/60"></span>
+      ACTIVE DEPLOYMENTS
+    </div>
+    <h2 class="font-display font-700 uppercase text-3xl md:text-4xl text-white mb-14">Project Manifest</h2>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <!-- Project 1 -->
+      <div class="project-card hud-border bg-panel/50 p-8 flex flex-col">
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-mono text-xs text-steel-dim tracking-[0.2em]">FILE // 01</span>
+          <i data-lucide="network" class="w-5 h-5 text-arc-blue"></i>
+        </div>
+        <h3 class="font-display font-700 text-xl text-white uppercase mb-2">Scholastic Hire</h3>
+        <p class="font-mono text-[10px] text-arc-blue tracking-[0.2em] mb-4">CAMPUS HIRE // WEB & APP ECOSYSTEM</p>
+        <p class="text-sm text-steel leading-relaxed mb-6">
+          A structural disruption to talent acquisition. An autonomous vetting pipeline
+          replaces manual screening with an algorithmic matching matrix, enabling decentralized
+          workforce deployment across campus-to-industry pathways at scale.
+        </p>
+        <div class="flex flex-wrap gap-2 mb-8">
+          <span class="font-mono text-[10px] px-2 py-1 border border-arc-blue/30 text-arc-blue">AUTONOMOUS VETTING</span>
+          <span class="font-mono text-[10px] px-2 py-1 border border-arc-blue/30 text-arc-blue">MATCHING MATRIX</span>
+          <span class="font-mono text-[10px] px-2 py-1 border border-arc-blue/30 text-arc-blue">DECENTRALIZED DEPLOYMENT</span>
+        </div>
+        <a href="https://scholastichire.netlify.app" target="_blank" rel="noopener noreferrer"
+           class="glow-btn clip-corner mt-auto inline-flex items-center justify-center gap-2 bg-arc-blue text-obsidian font-mono text-xs tracking-[0.2em] uppercase font-bold px-6 py-3 hover:bg-white">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          Launch Live System
+        </a>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card hud-border bg-panel/50 p-8 flex flex-col">
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-mono text-xs text-steel-dim tracking-[0.2em]">FILE // 02</span>
+          <i data-lucide="brain-circuit" class="w-5 h-5 text-arc-blue"></i>
+        </div>
+        <h3 class="font-display font-700 text-xl text-white uppercase mb-2">Jarvis AI Assistance</h3>
+        <p class="font-mono text-[10px] text-arc-blue tracking-[0.2em] mb-4">AI CODING // COGNITIVE AUTOMATION</p>
+        <p class="text-sm text-steel leading-relaxed mb-6">
+          Custom neural frameworks built on large language models, engineered for deterministic
+          code generation. Cognitive automation pipelines that compress the distance between
+          intent and working software.
+        </p>
+        <div class="flex flex-wrap gap-2 mb-8">
+          <span class="font-mono text-[10px] px-2 py-1 border border-arc-blue/30 text-arc-blue">COGNITIVE AUTOMATION</span>
+          <span class="font-mono text-[10px] px-2 py-1 border border-arc-blue/30 text-arc-blue">DETERMINISTIC CODEGEN</span>
+          <span class="font-mono text-[10px] px-2 py-1 border border-arc-blue/30 text-arc-blue">NEURAL FRAMEWORKS</span>
+        </div>
+        <div class="mt-auto inline-flex items-center justify-center gap-2 border border-arc-blue/30 text-steel font-mono text-xs tracking-[0.2em] uppercase font-bold px-6 py-3">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          Classified // Internal Build
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- R&D LOG / TIMELINE -->
+<section id="log" class="relative py-28 border-t border-arc-blue/10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center gap-3 font-mono text-xs tracking-[0.35em] text-arc-blue mb-3">
+      <span class="h-px w-8 bg-arc-blue/60"></span>
+      LIMELIGHT TIMELINE
+    </div>
+    <h2 class="font-display font-700 uppercase text-3xl md:text-4xl text-white mb-16">R&D Log</h2>
+
+    <div class="relative pl-10 space-y-14 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-arc-blue/70 before:via-arc-blue/20 before:to-transparent">
+
+      <div class="relative">
+        <span class="absolute -left-[38px] top-1.5 w-3 h-3 rounded-full bg-arc-blue timeline-dot"></span>
+        <p class="font-mono text-[10px] text-arc-blue tracking-[0.25em] mb-1">PHASE 01</p>
+        <h3 class="font-display font-700 text-white text-lg uppercase mb-2">Autonomous Systems</h3>
+        <p class="text-sm text-steel-dim leading-relaxed max-w-2xl">
+          Designing self-directed pipelines that vet, route, and deploy without manual
+          intervention — the operational core behind Scholastic Hire's matching engine.
+        </p>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[38px] top-1.5 w-3 h-3 rounded-full bg-arc-blue timeline-dot"></span>
+        <p class="font-mono text-[10px] text-arc-blue tracking-[0.25em] mb-1">PHASE 02</p>
+        <h3 class="font-display font-700 text-white text-lg uppercase mb-2">Predictive Infrastructure</h3>
+        <p class="text-sm text-steel-dim leading-relaxed max-w-2xl">
+          Building systems that anticipate load, demand, and failure before they occur —
+          infrastructure that reasons ahead of the request.
+        </p>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[38px] top-1.5 w-3 h-3 rounded-full bg-arc-blue/60 timeline-dot"></span>
+        <p class="font-mono text-[10px] text-arc-blue tracking-[0.25em] mb-1">PHASE 03 // IN PROGRESS</p>
+        <h3 class="font-display font-700 text-white text-lg uppercase mb-2">Cognitive Automation Layer</h3>
+        <p class="text-sm text-steel-dim leading-relaxed max-w-2xl">
+          Extending AI-native workflows into full-stack development — compressing the loop
+          between concept, code, and deployment.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="relative py-28 border-t border-arc-blue/10">
+  <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center">
+    <div class="flex items-center justify-center gap-3 font-mono text-xs tracking-[0.35em] text-arc-blue mb-3">
+      <span class="h-px w-8 bg-arc-blue/60"></span>
+      SECURE UPLINK
+      <span class="h-px w-8 bg-arc-blue/60"></span>
+    </div>
+    <h2 class="font-display font-700 uppercase text-3xl md:text-4xl text-white mb-4">Open a Channel</h2>
+    <p class="text-steel-dim text-sm mb-14 max-w-xl mx-auto">
+      All inquiries are routed through an encrypted channel. Professional and collaboration
+      requests only — transmission acknowledged within 24 hours.
+    </p>
+
+    <form id="uplink-form" class="hud-border bg-panel/50 p-8 text-left grid sm:grid-cols-2 gap-6" onsubmit="handleUplinkSubmit(event)">
+      <div class="sm:col-span-1">
+        <label for="name" class="block font-mono text-[10px] tracking-[0.25em] text-arc-blue mb-2">IDENTIFIER</label>
+        <input id="name" type="text" required placeholder="Your name"
+               class="w-full bg-obsidian-2 border border-arc-blue/20 focus:border-arc-blue px-4 py-3 text-sm text-white placeholder:text-steel-dim outline-none">
+      </div>
+      <div class="sm:col-span-1">
+        <label for="email" class="block font-mono text-[10px] tracking-[0.25em] text-arc-blue mb-2">RETURN CHANNEL</label>
+        <input id="email" type="email" required placeholder="you@domain.com"
+               class="w-full bg-obsidian-2 border border-arc-blue/20 focus:border-arc-blue px-4 py-3 text-sm text-white placeholder:text-steel-dim outline-none">
+      </div>
+      <div class="sm:col-span-2">
+        <label for="message" class="block font-mono text-[10px] tracking-[0.25em] text-arc-blue mb-2">TRANSMISSION</label>
+        <textarea id="message" required rows="4" placeholder="Message payload..."
+               class="w-full bg-obsidian-2 border border-arc-blue/20 focus:border-arc-blue px-4 py-3 text-sm text-white placeholder:text-steel-dim outline-none resize-none"></textarea>
+      </div>
+      <div class="sm:col-span-2 flex items-center justify-between flex-wrap gap-4">
+        <span id="uplink-status" class="font-mono text-[10px] text-steel-dim tracking-[0.2em]">STATUS: AWAITING INPUT</span>
+        <button type="submit" class="glow-btn clip-corner inline-flex items-center gap-2 bg-arc-blue text-obsidian font-mono text-xs tracking-[0.2em] uppercase font-bold px-8 py-3 hover:bg-white">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          Transmit
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-arc-blue/10 py-10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <span class="font-mono text-[10px] text-steel-dim tracking-[0.2em]">© 2026 ISHAN DINESH IYER // ALL SYSTEMS NOMINAL</span>
+    <span class="font-mono text-[10px] text-steel-dim tracking-[0.2em]">BUILT WITH STARK-CLASS PRECISION</span>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  // Rotating system status widget
+  const statuses = [
+    "NOMINAL",
+    "JARVIS CORE CONNECTED",
+    "ALL SYSTEMS GREEN",
+    "AWAITING NEXT DEPLOYMENT"
+  ];
+  let statusIndex = 0;
+  const statusEl = document.getElementById('status-text');
+
+  function typeStatus(text, callback) {
+    let i = 0;
+    statusEl.textContent = '';
+    const interval = setInterval(() => {
+      statusEl.textContent += text[i];
+      i++;
+      if (i >= text.length) {
+        clearInterval(interval);
+        setTimeout(callback, 2200);
+      }
+    }, 35);
+  }
+
+  function cycleStatus() {
+    typeStatus(statuses[statusIndex], () => {
+      statusIndex = (statusIndex + 1) % statuses.length;
+      cycleStatus();
+    });
+  }
+  cycleStatus();
+
+  // Contact form (client-side simulation — no backend wired)
+  function handleUplinkSubmit(e) {
+    e.preventDefault();
+    const status = document.getElementById('uplink-status');
+    const btn = e.target.querySelector('button[type="submit"]');
+    status.textContent = 'STATUS: ENCRYPTING PAYLOAD...';
+    btn.disabled = true;
+    btn.classList.add('opacity-60');
+    setTimeout(() => {
+      status.textContent = 'STATUS: TRANSMISSION SENT — CHANNEL SECURE';
+      status.classList.add('text-arc-blue');
+      e.target.reset();
+      btn.disabled = false;
+      btn.classList.remove('opacity-60');
+    }, 1400);
+  }
+</script>
+
+</body>
+</html>
